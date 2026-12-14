@@ -136,6 +136,12 @@ Put the **best and newest** format first, the next best second, and the universa
 Without `type`, the browser would have to download the file to find out whether it can show it. With `type`, it knows at once and skips sources it cannot use without any wasted download.
 :::
 
+The fallback works when the browser skips a source because its format or media
+condition does not match. If the browser selects the AVIF URL and that file
+returns HTTP 404 or cannot be decoded, the image can stay broken. Check the
+selected URL with `img.currentSrc` and inspect the request in the Network tab. Even
+an HTTP 200 response can contain bytes the browser cannot decode.
+
 ### Common MIME Types
 
 | Format | `type` value |
@@ -385,6 +391,13 @@ Here is a short project.
 6. Add `srcset` and `sizes` to the sources, using two sizes of each file.
 7. Make a light and a dark version of a simple logo, and swap them with `prefers-color-scheme`.
 8. Style `picture img` with `max-width: 100%`, `height: auto`, and a rounded corner.
+
+To check the fallback, point the AVIF source at a missing file in a test copy.
+Reload in a browser that supports AVIF and find the 404 in the Network tab.
+Next, restore the URL and change its `type` to an unsupported format. Reload and
+check which other source the browser chooses. If you have a public test page,
+you can also repeat the visual check in a fresh Chrome profile with
+[Browser Sandbox](https://cloudbrowser.tv/browser-sandbox).
 
 <AdsComponent />
 <br />
